@@ -1,9 +1,11 @@
 def main():
     try:
-       
+        
         username = input("Enter Username: ")
+        age_input = input("Enter Age: ")
+
       
-        age = int(input("Enter Age: "))
+        age = int(age_input)
 
        
         with open("users.txt", "a") as file:
@@ -11,25 +13,23 @@ def main():
         
         print("\nData saved successfully!")
 
-        print("\n--- Saved Users ---")
+        
+        print("\n--- Current Saved Users ---")
         with open("users.txt", "r") as file:
             content = file.read()
             print(content)
 
     except ValueError:
+       
+        print("Error: Invalid input. Please enter a numerical value for age.")
     
-        print("Error: Please enter a valid numerical value for Age.")
-    
-    except Exception as e:
+    except FileNotFoundError:
         
-        print(f"An unexpected error occurred: {e}")
+        print("Error: users.txt not found.")
 
     finally:
-        
-        print("System complete.")
-
-if __name__ == "__main__":
-    main()
+       
+        print("\nSystem complete.")
 
 if __name__ == "__main__":
     main()
